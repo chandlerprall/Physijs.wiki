@@ -17,9 +17,11 @@ The hinge constraint limits the movement of an object to act as if it were on a 
 ```javascript
 var constraint = new Physijs.HingeConstraint(
     physijs_mesh_a, // First object to be constrained
-    physijs_mesh_b, // OPTIONAL second object - if omitted then physijs_mesh_1 will be constrained to the scene
+    physijs_mesh_b, // OPTIONAL second object - if omitted then physijs_mesh_1 
+                    //will be constrained to the scene
     new THREE.Vector3( 0, 10, 0 ), // point in the scene to apply the constraint
-    new THREE.Vector3( 1, 0, 0 ) // Axis along which the hinge lies - in this case it is the X axis
+    new THREE.Vector3( 1, 0, 0 ) // Axis along which the hinge lies - 
+                                 //in this case it is the X axis
 );
 scene.addConstraint( constraint );
 constraint.setLimits(
@@ -39,9 +41,11 @@ The slider constraint will constrain the linear movement of an object to align w
 ```javascript
 var constraint = new Physijs.SliderConstraint(
     physijs_mesh_a, // First object to be constrained
-    physijs_mesh_b, // OPTIONAL second object - if omitted then physijs_mesh_1 will be constrained to the scene
+    physijs_mesh_b, // OPTIONAL second object - if omitted then physijs_mesh_1 
+                    //will be constrained to the scene
     new THREE.Vector3( 0, 10, 0 ), // point in the scene to apply the constraint
-    new THREE.Vector3( 1, 0, 0 ) // Axis along which the hinge lies - in this case it is the X axis
+    new THREE.Vector3( 1, 0, 0 ) // Axis along which the hinge lies - 
+                                 // in this case it is the X axis
 );
 scene.addConstraint( constraint );
 constraint.setLimits(
@@ -62,18 +66,24 @@ constraint.disableAngularMotor();
 
 
 ### ConeTwist Constraint
-The cone twist constraint limits the movement and rotation between two objects in a manner similar to human joints like the shoulder or ankle. In this constraint both objects are required.
+The cone twist constraint limits the movement and rotation between two objects 
+in a manner similar to human joints like the shoulder or ankle. 
+In this constraint both objects are required.
 
 ```javascript
 var constraint = new Physijs.ConeTwistConstraint(
     physijs_mesh_a, // First object to be constrained
     physijs_mesh_b, // Second object to be constrained
-    new THREE.Vector3( 0, 10, 0 ), // point in the scene to apply the constraint
+    new THREE.Vector3( 0, 10, 0 ), 
+    // point in the scene to apply the constraint
 );
 scene.addConstraint( constraint );
 constraint.setLimit( x, y, z ); // rotational limit, in radians, for each axis
-constraint.setMotorMaxImpulse( max_impulse ); // float value of the maximum impulse the motor can apply toward its target
-constraint.setMotorTarget( target ); // target is the desired rotation for the constraint and can be expressed by a THREE.Vector3, THREE.Matrix4, or THREE.Quaternion
+constraint.setMotorMaxImpulse( max_impulse ); 
+// float value of the maximum impulse the motor can apply toward its target
+constraint.setMotorTarget( target ); 
+// target is the desired rotation for the constraint and can be expressed 
+// by a THREE.Vector3, THREE.Matrix4, or THREE.Quaternion
 constraint.enableMotor();
 constraint.disableMotor();
 ```
@@ -84,14 +94,19 @@ The degree of freedom constraint yields full control over how the object(s) shou
 ```javascript
 var constraint = new Physijs.DOFConstraint(
     physijs_mesh_a, // First object to be constrained
-    physijs_mesh_b, // OPTIONAL second object - if omitted then physijs_mesh_1 will be constrained to the scene
+    physijs_mesh_b, // OPTIONAL second object - if omitted then physijs_mesh_1 
+                    // will be constrained to the scene
     new THREE.Vector3( 0, 10, 0 ), // point in the scene to apply the constraint
 );
 scene.addConstraint( constraint );
-constraint.setLinearLowerLimit( new THREE.Vector3( -10, -5, 0 ) ); // sets the lower end of the linear movement along the x, y, and z axes.
-constraint.setLinearUpperLimit( new THREE.Vector3( 10, 5, 0 ) ); // sets the upper end of the linear movement along the x, y, and z axes.
-constraint.setAngularLowerLimit( new THREE.Vector3( 0, -Math.PI, 0 ) ); // sets the lower end of the angular movement, in radians, along the x, y, and z axes.
-constraint.setAngularUpperLimit( new THREE.Vector3( 0, Math.PI, 0 ) ); // sets the upper end of the angular movement, in radians, along the x, y, and z axes.
+constraint.setLinearLowerLimit( new THREE.Vector3( -10, -5, 0 ) ); 
+// sets the lower end of the linear movement along the x, y, and z axes.
+constraint.setLinearUpperLimit( new THREE.Vector3( 10, 5, 0 ) ); 
+// sets the upper end of the linear movement along the x, y, and z axes.
+constraint.setAngularLowerLimit( new THREE.Vector3( 0, -Math.PI, 0 ) ); 
+// sets the lower end of the angular movement, in radians, along the x, y, and z axes.
+constraint.setAngularUpperLimit( new THREE.Vector3( 0, Math.PI, 0 ) ); 
+// sets the upper end of the angular movement, in radians, along the x, y, and z axes.
 constraint.configureAngularMotor(
     which, // which angular motor to configure - 0,1,2 match x,y,z
     low_limit, // lower limit of the motor
@@ -99,6 +114,8 @@ constraint.configureAngularMotor(
     velocity, // target velocity
     max_force // maximum force the motor can apply
 );
-constraint.enableAngularMotor( which ); // which angular motor to configure - 0,1,2 match x,y,z
-constraint.disableAngularMotor( which ); // which angular motor to configure - 0,1,2 match x,y,z
+constraint.enableAngularMotor( which ); 
+// which angular motor to configure - 0,1,2 match x,y,z
+constraint.disableAngularMotor( which ); 
+// which angular motor to configure - 0,1,2 match x,y,z
 ```
