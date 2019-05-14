@@ -4,7 +4,8 @@ The point constraint allows objects to be bound to a certain point in the scene,
 ```javascript
 var constraint = new Physijs.PointConstraint(
     physijs_mesh_a, // First object to be constrained
-    physijs_mesh_b, // OPTIONAL second object - if omitted then physijs_mesh_1 will be constrained to the scene
+    physijs_mesh_b, // OPTIONAL second object - if omitted then physijs_mesh_1 
+                    //will be constrained to the scene
     new THREE.Vector3( 0, 10, 0 ) // point in the scene to apply the constraint
 );
 scene.addConstraint( constraint );
