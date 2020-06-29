@@ -1,5 +1,6 @@
 ### wishlist
 * anyone can add things here
+* documentation on how to use forces to move objects (e.g. a first person avatar)
 * heightfields/equivalent (perhaps done in such a way that even if you fall through you get buoyed back up)
 * apply continuous force (instead of just impulse)
 * migration guide
